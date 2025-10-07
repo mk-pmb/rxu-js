@@ -103,11 +103,12 @@ rxu.s = function makeSubstFunc(pattern, better, opt, text) {
     better = undefined;
   }
   if (!opt) { opt = {}; }
+  var backupProps = false, subst, flags;
+  flags = (isStr(opt.flags) ? opt.flags : 'sg');
+  if (isArr(pattern)) { pattern = rxu.join(pattern, flags); }
   if (isStr(pattern)) {
-    pattern = new RegExp('(' + rxu.quotemeta(pattern) + ')',
-      (isStr(opt.flags) ? opt.flags : 'sg'));
+    pattern = new RegExp('(' + rxu.quotemeta(pattern) + ')', flags);
   }
-  var backupProps = false, subst;
   if (isFunc(better) && isObj(better.opt) && isObj(better.memo)) {
     // could be wrapped already
     if (opt !== true) { backupProps = true; }

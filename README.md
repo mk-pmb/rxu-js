@@ -128,6 +128,8 @@ else, immediately apply `subst` to `input`  and return the result.
   * In case of a string, `s` replaces __all__ occurrences, by constructing a
     regexp that matches all literal occurrences of `pattern` (flags `sg`) as
     `$1`. You can change the flags by setting `opt.flags` to a string.
+  * In case of an array, `pattern` is `rxu.join`-ed.
+    Flags are as with a string for `pattern`.
 
 `better` will be used to replace the occurrence(s) of `pattern`. It can be…
   * a function whose `opt` and `memo` properties both contain objects,
