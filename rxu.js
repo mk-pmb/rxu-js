@@ -180,8 +180,8 @@ rxu.join = function rxu_join(rxs, flags, wash) {
   if (isRgx(rxs)) { rxs = rxu.body(rxs); }
   if (isStr(rxs)) { return (isFunc(wash) ? wash(rxs) : rxs); }
   if (isArr(rxs)) {
-    return new RegExp(rxs.map(function (pt) { return rxu_join(pt, '', wash); }
-      ).join(''), flags);
+    rxs = rxs.map(function (pt) { return rxu_join(pt, '', wash); }).join('');
+    return new RegExp(rxs, flags);
   }
   throw new Error('Expected array of {RegExp|string} as arg 1');
 };
